@@ -1,0 +1,82 @@
+@import './constants.css';
+
+/* Global styles */
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+body{
+    background: linear-gradient(to bottom, var(--color-secondary), var(--color-dark));
+    font-family: 'Roboto', sans-serif;
+    min-height: 100vh;
+    color: white;
+}
+
+a{
+    text-decoration: none;
+    color: var(--color-lightest);
+}
+
+.container{
+    max-width: 1536px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+section{
+    height: 100vh;
+    scroll-snap-align: center;
+}
+
+/* Temporary styles for visualization */
+/* section:nth-child(1){
+    background-color: #0060fa;
+}
+section:nth-child(2){
+    background-color: #008fff;
+}
+section:nth-child(3){
+    background-color: #c85100;
+}
+section:nth-child(4){
+    background-color: #ff8400;
+}*/
+
+/* Responsive container widths */
+@media (min-width:640px) {
+    .container{
+        max-width: 640px;
+    }
+}
+
+@media (min-width:768px) {
+    .container{
+        max-width: 768px;
+    }
+}
+
+@media (min-width:1024px) {
+    .container{
+        max-width: 1024px;
+    }
+}
+
+@media (min-width:1280px) {
+    .container{
+        max-width: 1280px;
+    }
+}
+
+@media (min-width:1536px) {
+    .container{
+        max-width: 1536px;
+    }
+}
