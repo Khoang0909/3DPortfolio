@@ -1,7 +1,7 @@
 import { OrbitControls, PerspectiveCamera, Stage } from "@react-three/drei"
 import { Canvas } from "@react-three/fiber"
 import { Suspense } from "react"
-import { HollowKnightModel } from "./hollowKnightModel"
+import { HollowKnightModel } from "./HollowKnightModel.jsx"
 
 const HollowKnightContainer = () => {
   return (

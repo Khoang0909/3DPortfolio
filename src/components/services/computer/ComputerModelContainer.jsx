@@ -1,7 +1,7 @@
 import { OrbitControls, PerspectiveCamera, Stage } from "@react-three/drei"
 import { Canvas } from "@react-three/fiber"
 import { Suspense } from "react"
-import { ComputerModel } from "./ComputerModel"
+import { ComputerModel } from "./ComputerModel.jsx"
 
 const ComputerModelContainer = () => {
   return (

@@ -6,7 +6,7 @@ import { motion, useInView, useScroll, useTransform } from "motion/react";
 const items = [
   {
     id: 1,
-    img:"/p1.png",
+    img: "/p1.png",
     title:"Mandelbrot Set Fractal Visualizer",
     desc:"Python fractal visualizer using Pygame. Interactive Mandelbrot set exploration with zoom, pan, and customizable iteration depth. Made for fun and practice of JavaScript and Python.",
     link:"https://github.com/Khoang0909/Mandelbrot",
@@ -16,7 +16,7 @@ const items = [
   },
   {
     id: 2,
-    img:"/p2.png",
+    img: "/p2.png",
     title:"Google Drive Clone",
     desc:"Built a Google Drive-style web application with secure Google OAuth 2.0 authentication. Implemented file upload and real-time cloud storage using Firebase Storage, allowing users to store and access files instantly. Designed a responsive React frontend with user-friendly interface. ",
     link:"https://github.com/OreoSu6oi/google-drive-clone-build",
@@ -26,7 +26,7 @@ const items = [
   },
   {
     id: 3,
-    img:"/p3.png",
+    img: "/p3.png",
     title:"Generative-AI Notes App (UGAHacks X)",
     desc:"Developed a lecture-assisted web app that integrated facial recognition and speech-to-text, automating the creation of class notes for students. Implemented real-time transcription and AI-powered summarization. Incorporated Pinata's API for decentralized data storage. No link due to being a private repo.",
     link:"No link due to being a private repo.",
@@ -131,8 +131,8 @@ const Portfolio = () => {
 
   const xTranslate = useTransform(
     scrollYProgress,
-    [0, 1],
-    [0, -window.innerWidth * (items.length + 2)]
+    [0, 0.75],
+    [0, -window.innerWidth * items.length]
   );
 
   return (
