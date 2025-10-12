@@ -164,7 +164,9 @@ const Hero = () => {
         className="follow">
           <motion.a 
             variants={followVariants} 
-            href="/"
+            href="https://www.instagram.com/kennxth_o"
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ 
               scale: 1.3,
               rotate: 5,
@@ -172,11 +174,13 @@ const Hero = () => {
             }}
             whileTap={{ scale: 0.9 }}
           >
-            <img src="/instagram.png" alt="" />
+            <img src="/instagram.png" alt="Instagram" />
           </motion.a>
           <motion.a 
             variants={followVariants} 
-            href="/"
+            href="https://www.linkedin.com/in/kenneth-hoang05/"
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ 
               scale: 1.3,
               rotate: -5,
@@ -184,11 +188,13 @@ const Hero = () => {
             }}
             whileTap={{ scale: 0.9 }}
           >
-            <img src="/linkedin.png" alt="" />
+            <img src="/linkedin.png" alt="LinkedIn" />
           </motion.a>
           <motion.a 
             variants={followVariants} 
-            href="/"
+            href="https://github.com/Khoang0909"
+            target="_blank"
+            rel="noopener noreferrer"
             whileHover={{ 
               scale: 1.3,
               rotate: 5,
@@ -196,7 +202,7 @@ const Hero = () => {
             }}
             whileTap={{ scale: 0.9 }}
           >
-            <img src="/github.png" alt="" />
+            <img src="/github.png" alt="GitHub" />
           </motion.a>
           <motion.div className="followTextContainer">
             <div className="followText">FOLLOW ME</div>
