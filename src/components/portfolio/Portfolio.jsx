@@ -132,7 +132,7 @@ const Portfolio = () => {
   const xTranslate = useTransform(
     scrollYProgress,
     [0, 0.75],
-    [0, -window.innerWidth * items.length]
+    [0, -window.innerWidth * items.length + 2]
   );
 
   return (
