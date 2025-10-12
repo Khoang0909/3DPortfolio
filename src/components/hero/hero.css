@@ -107,10 +107,24 @@
   width: 30%;
 }
 
+.awards h2 {
+  font-size: 30px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0px;
+}
+
 .awards p {
-  font-size: 14px;
-  color: #ddd;
-  margin: 16px 0px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #ffffff;
+  margin: 10px 0px;
+  line-height: 1.6;
+  background: linear-gradient(135deg, #ff6b35, #ffa500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 10px rgba(255, 107, 53, 0.3);
 }
 
 .awardList {

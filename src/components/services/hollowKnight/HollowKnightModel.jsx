@@ -13,7 +13,7 @@ export function HollowKnightModel(props) {
   const { nodes, materials } = useGLTF('/hollowKnight.glb')
   return (
     <group {...props} dispose={null}>
-      <group rotation={[-Math.PI / 2, 0, 0]} scale={0.068}>
+      <group rotation={[-Math.PI / 2, 0, -Math.PI / 2]} scale={0.068}>
         <mesh geometry={nodes.Object_2.geometry} material={materials['null']} />
         <mesh geometry={nodes.Object_3.geometry} material={materials['None.001']} />
       </group>

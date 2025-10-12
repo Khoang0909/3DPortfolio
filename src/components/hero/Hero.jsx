@@ -54,7 +54,7 @@ const Hero = () => {
           animate="animate" 
           className="awards">
           <motion.h2 variants={awardVariants} >Ameuter Developer and Designer</motion.h2>
-          <motion.p variants={awardVariants} >Welcome to my profile and I&apos;m excited to share my work with you.</motion.p>
+          <motion.p variants={awardVariants} >Welcome to my profile and I&apos;m computer science student @ UGA 2027.</motion.p>
           <motion.div variants={awardVariants} className="awardList">
             <motion.img variants={awardVariants} src="/award1.png" alt="" />
             <motion.img variants={awardVariants} src="/award2.png" alt="" />

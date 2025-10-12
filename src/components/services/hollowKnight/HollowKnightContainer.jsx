@@ -14,8 +14,6 @@ const HollowKnightContainer = () => {
             {/* Controls */}
             <OrbitControls 
               enableZoom={false}
-              autoRotate
-              autoRotateSpeed={2}
             />
             <PerspectiveCamera position={[-1,0,1.8]} zoom={0.8} makeDefault/>
         </Suspense>

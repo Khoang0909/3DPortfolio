@@ -9,22 +9,22 @@ const services = [
   {
     id: 1,
     title: "Full-Stack Web Development",
-    description: "Building responsive web applications with React, Firebase, and modern JavaScript. From authentication to cloud storage integration.",
-    projects: ["Google Drive Clone", "AI Notes App"],
+    description: "Creating end-to-end web applications from frontend interfaces to backend systems, databases, and cloud deployment.",
+    skills: ["React", "JavaScript", "HTML/CSS", "Firebase", "Git", "Node.js"],
     model: "computer"
   },
   {
     id: 2,
     title: "Creative & Multimedia Design",
-    description: "Video editing with After Effects, photography, and creative design work. Experience in game design and bringing creative visions to life.",
-    projects: ["After Effects", "Photography", "Game Design", "Figma"],
+    description: "Crafting visual experiences through video editing, photography, UI/UX design, and interactive game development.",
+    skills: ["After Effects", "Photoshop", "Figma", "Game Design", "Photography", "UI/UX"],
     model: "hollowKnight"
   },
   {
     id: 3,
     title: "AI & Machine Learning",
-    description: "Integrating AI-powered features like facial recognition, speech-to-text, and generative AI for intelligent applications.",
-    projects: ["Generative-AI Notes App", "UGAHacks X"],
+    description: "Building intelligent applications with machine learning models, natural language processing, and computer vision technologies.",
+    skills: ["Python", "TensorFlow", "OpenAI API", "Computer Vision", "NLP", "Data Science"],
     model: "animatedWorld"
   },
 ]
@@ -87,9 +87,9 @@ const Services = () => {
             >
               <h2 className="serviceTitle">{service.title}</h2>
               <p className="serviceDescription">{service.description}</p>
-              <div className="serviceProjects">
-                {service.projects.map((project, index) => (
-                  <span key={index} className="projectTag">{project}</span>
+              <div className="serviceSkills">
+                {service.skills.map((skill, index) => (
+                  <span key={index} className="skillTag">{skill}</span>
                 ))}
               </div>
             </div>
