@@ -18,6 +18,7 @@ body{
     font-family: 'Roboto', sans-serif;
     min-height: 100vh;
     color: white;
+    overflow-x: hidden;
 }
 
 a{
@@ -35,21 +36,6 @@ section{
     height: 100vh;
     scroll-snap-align: center;
 }
-
-/* Temporary styles for visualization */
-/* section:nth-child(1){
-    background-color: #0060fa;
-}
-section:nth-child(2){
-    background-color: #008fff;
-}
-section:nth-child(3){
-    background-color: #c85100;
-}
-section:nth-child(4){
-    background-color: #ff8400;
-}*/
-
 /* Responsive container widths */
 @media (min-width:640px) {
     .container{

@@ -1,3 +1,139 @@
 .contact {
-    
+  height: 100%;
+  display: flex;
+  gap: 100px;
+}
+
+.cSection {
+  width: 50%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cSection:last-child {
+  background-color: rgba(2, 2, 45, 0.187);
+  margin: 50px 0px;
+  padding: 50px;
+  border-radius: 50% 0px;
+}
+
+form {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: rgba(255, 107, 53, 0.05);
+  padding: 50px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 107, 53, 0.2);
+}
+
+.cTitle {
+  background: white;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+input,
+textarea {
+  padding: 12px;
+  border: 1px solid rgba(255, 107, 53, 0.3);
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #ff6b35;
+  box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.formItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+}
+
+.formButton {
+  background: linear-gradient(135deg, #ff6b35, #ff4757);
+  color: white;
+  padding: 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+}
+
+.formButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+}
+
+form span {
+  text-align: center;
+  padding: 10px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+form span:first-of-type {
+  background-color: rgba(52, 168, 83, 0.2);
+  color: #34a853;
+}
+
+form span:last-of-type {
+  background-color: rgba(255, 71, 87, 0.2);
+  color: #ff4757;
+}
+
+@media (max-width: 1280px) {
+  .form {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .contact {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact {
+    flex-direction: column;
+  }
+
+  .cSection {
+    width: 100%;
+  }
+
+  .cSection:first-child {
+    height: 70%;
+  }
+  .cSection:last-child {
+    height: 30%;
+  }
 }

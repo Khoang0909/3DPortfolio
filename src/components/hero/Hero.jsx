@@ -52,13 +52,69 @@ const Hero = () => {
           variants={awardVariants} 
           initial="initial" 
           animate="animate" 
-          className="awards">
-          <motion.h2 variants={awardVariants} >Ameuter Developer and Designer</motion.h2>
-          <motion.p variants={awardVariants} >Welcome to my profile and I&apos;m computer science student @ UGA 2027.</motion.p>
+          className="awards"
+          style={{
+            transformStyle: "preserve-3d",
+            perspective: "1000px"
+          }}
+        >
+          <motion.h2 
+            variants={awardVariants}
+            whileHover={{ 
+              scale: 1.05,
+              x: 10,
+              transition: { duration: 0.3 }
+            }}
+          >
+            Ameuter Developer and Designer
+          </motion.h2>
+          <motion.p 
+            variants={awardVariants}
+            whileHover={{ 
+              scale: 1.02,
+              x: 5,
+              transition: { duration: 0.3 }
+            }}
+          >
+            Welcome to my profile and I&apos;m computer science student @ UGA 2027.
+          </motion.p>
           <motion.div variants={awardVariants} className="awardList">
-            <motion.img variants={awardVariants} src="/award1.png" alt="" />
-            <motion.img variants={awardVariants} src="/award2.png" alt="" />
-            <motion.img variants={awardVariants} src="/award3.png" alt="" />
+            <motion.img 
+              variants={awardVariants} 
+              src="/award1.png" 
+              alt=""
+              whileHover={{ 
+                scale: 1.2,
+                rotate: 10,
+                y: -5,
+                boxShadow: "0 10px 20px rgba(255, 107, 53, 0.4)",
+                transition: { duration: 0.3 }
+              }}
+            />
+            <motion.img 
+              variants={awardVariants} 
+              src="/award2.png" 
+              alt=""
+              whileHover={{ 
+                scale: 1.2,
+                rotate: -10,
+                y: -5,
+                boxShadow: "0 10px 20px rgba(255, 107, 53, 0.4)",
+                transition: { duration: 0.3 }
+              }}
+            />
+            <motion.img 
+              variants={awardVariants} 
+              src="/award3.png" 
+              alt=""
+              whileHover={{ 
+                scale: 1.2,
+                rotate: 10,
+                y: -5,
+                boxShadow: "0 10px 20px rgba(255, 107, 53, 0.4)",
+                transition: { duration: 0.3 }
+              }}
+            />
           </motion.div>
         </motion.div>
         {/* SCROLL SVG */}
@@ -106,13 +162,40 @@ const Hero = () => {
         initial="initial"
         animate="animate"
         className="follow">
-          <motion.a variants={followVariants} href="/">
+          <motion.a 
+            variants={followVariants} 
+            href="/"
+            whileHover={{ 
+              scale: 1.3,
+              rotate: 5,
+              transition: { duration: 0.2 }
+            }}
+            whileTap={{ scale: 0.9 }}
+          >
             <img src="/instagram.png" alt="" />
           </motion.a>
-          <motion.a variants={followVariants} href="/">
+          <motion.a 
+            variants={followVariants} 
+            href="/"
+            whileHover={{ 
+              scale: 1.3,
+              rotate: -5,
+              transition: { duration: 0.2 }
+            }}
+            whileTap={{ scale: 0.9 }}
+          >
             <img src="/linkedin.png" alt="" />
           </motion.a>
-          <motion.a variants={followVariants} href="/">
+          <motion.a 
+            variants={followVariants} 
+            href="/"
+            whileHover={{ 
+              scale: 1.3,
+              rotate: 5,
+              transition: { duration: 0.2 }
+            }}
+            whileTap={{ scale: 0.9 }}
+          >
             <img src="/github.png" alt="" />
           </motion.a>
           <motion.div className="followTextContainer">
@@ -136,12 +219,22 @@ const Hero = () => {
           Learning never exhausts the mind.
         </motion.div>
         { /* CONTACT BUTTON*/}
-        <motion.a href="/#contact" className="contactButton" animate={{
-          x:[200, 0],
-          opacity:[0,1]
-        }} transition={{
-          duration: 2,
-        }}>
+        <motion.a 
+          href="#contact" 
+          className="contactButton" 
+          animate={{
+            x:[200, 0],
+            opacity:[0,1]
+          }} 
+          transition={{
+            duration: 2,
+          }}
+          whileHover={{ 
+            scale: 1.1,
+            transition: { duration: 0.3 }
+          }}
+          whileTap={{ scale: 0.95 }}
+        >
           <motion.div 
           className="contactButton" 
           animate={{ rotate: [0, 360] }} 
@@ -149,6 +242,9 @@ const Hero = () => {
           duration: 10, 
           repeat: Infinity, 
           ease: "linear" }}
+          style={{
+            transformStyle: "preserve-3d"
+          }}
           >
             <svg viewBox="0 0 200 200" width="150" height="150">
               <circle cx="100" cy="100" r="90" fill="orange" />

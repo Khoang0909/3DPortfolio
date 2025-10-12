@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { motion, AnimatePresence, useInView } from "motion/react";
 import ComputerModelContainer from "./computer/ComputerModelContainer";
 import HollowKnightContainer from "./hollowKnight/HollowKnightContainer";
-import AnimatedWorldContainer from "./animatedWorld/animatedWorldContainer";
+import AnimatedWorldContainer from "./animatedWorld/AnimatedWorldContainer";
 import "./services.css";
 
 const services = [
@@ -79,20 +79,91 @@ const Services = () => {
           What I Can Do
         </motion.h1>
         <div className="serviceList">
-          {services.map((service) => (
-            <div 
+          {services.map((service, index) => (
+            <motion.div 
               key={service.id} 
               className={`service ${activeModel === service.model ? 'active' : ''}`}
               onClick={() => setActiveModel(service.model)}
+              initial={{ opacity: 0, x: -50, rotateY: -15 }}
+              animate={isInView ? { 
+                opacity: 1, 
+                x: 0, 
+                rotateY: 0,
+                transition: {
+                  delay: index * 0.2,
+                  duration: 0.6,
+                  type: "spring",
+                  stiffness: 100
+                }
+              } : { opacity: 0, x: -50, rotateY: -15 }}
+              whileHover={{ 
+                scale: 1.02,
+                x: 10,
+                boxShadow: "0 10px 30px rgba(255, 107, 53, 0.3)",
+                transition: { duration: 0.3 }
+              }}
+              whileTap={{ scale: 0.98 }}
+              style={{
+                transformStyle: "preserve-3d",
+                perspective: "1000px"
+              }}
             >
-              <h2 className="serviceTitle">{service.title}</h2>
-              <p className="serviceDescription">{service.description}</p>
-              <div className="serviceSkills">
-                {service.skills.map((skill, index) => (
-                  <span key={index} className="skillTag">{skill}</span>
+              <motion.h2 
+                className="serviceTitle"
+                initial={{ y: 20, opacity: 0 }}
+                animate={isInView ? {
+                  y: 0,
+                  opacity: 1,
+                  transition: { delay: index * 0.2 + 0.1 }
+                } : { y: 20, opacity: 0 }}
+              >
+                {service.title}
+              </motion.h2>
+              <motion.p 
+                className="serviceDescription"
+                initial={{ y: 20, opacity: 0 }}
+                animate={isInView ? {
+                  y: 0,
+                  opacity: 1,
+                  transition: { delay: index * 0.2 + 0.2 }
+                } : { y: 20, opacity: 0 }}
+              >
+                {service.description}
+              </motion.p>
+              <motion.div 
+                className="serviceSkills"
+                initial={{ y: 20, opacity: 0 }}
+                animate={isInView ? {
+                  y: 0,
+                  opacity: 1,
+                  transition: { delay: index * 0.2 + 0.3 }
+                } : { y: 20, opacity: 0 }}
+              >
+                {service.skills.map((skill, skillIndex) => (
+                  <motion.span 
+                    key={skillIndex} 
+                    className="skillTag"
+                    initial={{ scale: 0, opacity: 0 }}
+                    animate={isInView ? {
+                      scale: 1,
+                      opacity: 1,
+                      transition: { 
+                        delay: index * 0.2 + 0.4 + skillIndex * 0.05,
+                        type: "spring",
+                        stiffness: 200
+                      }
+                    } : { scale: 0, opacity: 0 }}
+                    whileHover={{ 
+                      scale: 1.1,
+                      y: -3,
+                      transition: { duration: 0.2 }
+                    }}
+                  >
+                    {skill}
+                  </motion.span>
                 ))}
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           ))}
         </div>
       </div>
