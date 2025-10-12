@@ -1,6 +1,9 @@
+import { Suspense } from "react";
 import "./hero.css";
+import Shape from "./Shape";
 import Speech from "./speech/Speech";
 import { motion } from "motion/react"
+import { Canvas } from "@react-three/fiber";
 
 const awardVariants = {
   initial: {
@@ -180,7 +183,14 @@ const Hero = () => {
       </div>
       <div className="bg">
         {/* 3d effect */}
+        <Canvas>
+          <Suspense fallback="Enter now...">
+            <Shape />
+          </Suspense>
+        </Canvas>
+        <div className="hImg">
         <img src="/hero.png" alt="Kenneth Hoang" />
+        </div>
       </div>
     </div>
   )

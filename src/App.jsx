@@ -2,6 +2,7 @@ import Hero from "./components/hero/Hero";
 import Services from "./components/services/Services";
 import Portfolio from "./components/portfolio/Portfolio";
 import Contact from "./components/contact/Contact";
+import Test3d from "./components/Test3d";
 
 const App = () => {
   return (
@@ -19,7 +20,7 @@ const App = () => {
         <Contact />
       </section>
     </div>
-  );
+   );
 };
 
 export default App

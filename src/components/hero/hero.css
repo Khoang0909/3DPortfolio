@@ -1,262 +1,325 @@
 .hero {
-    height: 100vh;
-    overflow: hidden;
-    display: flex;
-    position: relative;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
 }
 
 .bg {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    z-index: -1;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
 }
 
-.bg img {
-    height: 85vh;
-    width: auto;
-    min-width: 400px;
-    object-fit: contain;
-    object-position: bottom center;
+.hImg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  margin: auto;
+  height: 70%;
+  width: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
 }
 
-.hSection{
-    width: 50%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+.hImg img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+.hSection {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .hTitle {
-    margin-top: 50px;
-    font-size: 100px;
-    color: orange
+  margin-top: 50px;
+  font-size: 100px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff6b35, #ffa500, #ffb84d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 4px 20px rgba(255, 107, 53, 0.3);
+  letter-spacing: -2px;
+  line-height: 1.1;
+  position: relative;
 }
 
-.hTitle span{
-    color: white;
+.hTitle::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, #ff6b35, #ffa500);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: blur(20px);
+  opacity: 0.5;
 }
 
-.awards{
-    width: 30%;
+.hTitle span {
+  background: linear-gradient(135deg, #ffffff, #e0e0e0, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 4px 20px rgba(255, 255, 255, 0.2);
+  font-weight: 900;
+  display: inline-block;
+  position: relative;
 }
 
-.awards p{
-    font-size: 14px;
-    color: #ddd;
-    margin: 16px 0px;
+.hTitle span::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #ff6b35, #ffa500, transparent);
+  border-radius: 2px;
+  animation: shimmer 3s ease-in-out infinite;
 }
 
-.awardList{
-    display: flex;
-    gap: 8px;
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 0.3;
+    transform: translateX(-20px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(20px);
+  }
 }
 
-.awardList img{
-    width: 36px;
-    height: 36px;
-    padding: 8px;
-    background-color: white;
-    border-radius: 100%;
+.awards {
+  width: 30%;
 }
 
-.scroll{
-    margin-bottom: 50px;
-    width: max-content;
+.awards p {
+  font-size: 14px;
+  color: #ddd;
+  margin: 16px 0px;
 }
 
-.hSection.right{
-    align-items: end;
+.awardList {
+  display: flex;
+  gap: 8px;
 }
 
-.follow{
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px;
-    background-color: black;
-    border-bottom-right-radius: 10px;
+.awardList img {
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  background-color: white;
+  border-radius: 100%;
 }
 
-.follow img{
-    width: 20px;
-    height: 20px;
+.scroll {
+  margin-bottom: 50px;
+  width: max-content;
 }
 
-.followTextContainer{
-    width: 20px;
-    height: 20px;
+.hSection.right {
+  align-items: end;
 }
 
-.followText{
-    background-color: orange;
-    font-size: 12px;
-    rotate: 90deg;
-    width: max-content;
-    height: 100%;
-    transform-origin: left top;
-    transform: translateY(-20px);
-    padding: 0px 8px;
-    display: flex;
-    align-items: center;
-    border-bottom-right-radius: 10px;
+.follow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background-color: black;
+  border-bottom-right-radius: 10px;
 }
 
-.bubbleContainer{
-    width: 50%;
-    display: flex;
-    align-items: end;
-    gap: 8px;
-    justify-content: space-between;
+.follow img {
+  width: 20px;
+  height: 20px;
 }
 
-.bubble{
-    width: 100%;
-    height: 100px;
-    background-color: white;
-    color: #555;
-    padding: 24px;
-    font-size: 18px;
-    border-radius: 20px 20px 0px 20px;
+.followTextContainer {
+  width: 20px;
+  height: 20px;
 }
 
-.bubbleContainer img{
-    width: 50px;
-    height: 50px;
-    border-radius:100%;
-    object-fit: cover;
-    background-color: #dd4c62;
+.followText {
+  background-color: orange;
+  font-size: 12px;
+  rotate: 90deg;
+  width: max-content;
+  height: 100%;
+  transform-origin: left top;
+  transform: translateY(-20px);
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  border-bottom-right-radius: 10px;
 }
 
-.certificate{
-    width: 60%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    text-align: center;
-    line-height: 24px;
-    font-weight: 30;
-    color: #ddd;
+.bubbleContainer {
+  width: 50%;
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  justify-content: space-between;
 }
 
-.certificate img{
-    width: 70px;
-    height: 70px;
+.bubble {
+  width: 100%;
+  height: 100px;
+  background-color: white;
+  color: #555;
+  padding: 24px;
+  font-size: 18px;
+  border-radius: 20px 20px 0px 20px;
 }
 
-.contactLink{
-    margin-bottom: 50px;
+.bubbleContainer img {
+  width: 50px;
+  height: 50px;
+  border-radius: 100%;
+  object-fit: cover;
+  background-color: #dd4c62;
 }
 
-.contactButton{
-    position: relative;
+.certificate {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  line-height: 24px;
+  font-weight: 300;
+  color: #ddd;
 }
 
-.circleText{
-    letter-spacing: 3px;
-    font-size: 28px;
+.certificate img {
+  width: 70px;
+  height: 70px;
 }
 
-.arrow{
-    position: absolute;
-    top: 0;
+.contactLink {
+  margin-bottom: 50px;
+}
+
+.contactButton {
+  position: relative;
+}
+
+.circleText {
+  letter-spacing: 3px;
+  font-size: 20px;
+}
+
+.arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1536px) {
+  .hTitle {
+    font-size: 72px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .bg {
+    height: 70%;
+    top: auto;
     bottom: 0;
-    left: 0;
-    right: 0;
-    margin: auto;
-    display: flex;
-    width: 80px;
-    height: 80px;
+  }
+
+  .hImg {
+    height: 100%;
+  }
+
+  .hTitle {
+    font-size: 88px;
+  }
+
+  .awards {
+    width: 60%;
+  }
+
+  .bubbleContainer {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .bg {
+    height: 70%;
+  }
+
+  .hImg {
+    height: 100%;
+  }
+
+  .hTitle {
+    font-size: 72px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+  }
+
+  .bg {
+    height: 50%;
+  }
+
+  .hSection {
+    width: 100%;
+  }
+
+  .hSection.left {
     align-items: center;
+    text-align: center;
+    gap: 36px;
+  }
+
+  .hTitle {
+    font-size: 48px;
+  }
+
+  .awards {
+    width: 100%;
+  }
+
+  .awardList {
     justify-content: center;
-}
+  }
 
-@media (max-width: 1536px){
-    .hTitle{
-        font-size: 72px;
-    }
-}
+  .hSection.right {
+    justify-content: end;
+  }
 
-@media (max-width: 1280px){
-    .bg{
-        height: 60%;
-        top: auto;
-        bottom: 0;
-    }
-
-    .hImg{
-        height: 100%;
-    }
-
-    .hTitle {
-        font-size: 72px;
-    }
-
-    .awards{
-        width: 60%;
-    }
-
-    .bubbleContainer{
-        width: 80%;
-    }
-}
-
-@media (max-width: 1024px){
-    .bg{
-        height: 50%;
-    }
-
-    .hTitle {
-        font-size: 72px;
-    }
-}
-
-@media (max-width: 768px){
-    .hero {
-        flex-direction: column;
-    }
-    
-    .bg{
-        height: 60%;
-    }
-
-    .hSection{
-        width: 100%;
-    }
-
-    .hSection.left{
-        align-items: center;
-        text-align: center;
-        gap: 36px;
-    }
-
-    .hTitle {
-        font-size: 48px;
-    }
-
-    .awards{
-        width: 100%;
-    }
-
-    .awardList{
-        justify-content: center;
-    }
-
-    .hSection.right{
-        justify-content: end;
-    }
-
-    .follow, 
-    .bubbleContainer, 
-    .certificate{
-        display: none;
-    }
+  .follow,
+  .bubbleContainer,
+  .certificate {
+    display: none;
+  }
 }
