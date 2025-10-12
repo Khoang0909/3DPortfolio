@@ -91,6 +91,9 @@ npm run build
 
 # Preview production build
 npm run preview
+
+# Deploy to GitHub Pages (if configured)
+npm run deploy
 ```
 
 ## 📁 Project Structure
@@ -99,26 +102,84 @@ npm run preview
 3DPortfolio/
 ├── src/
 │   ├── components/
-│   │   ├── hero/          # Hero section with animations
-│   │   ├── services/      # Services section
-│   │   ├── portfolio/     # Portfolio showcase
-│   │   └── contact/       # Contact section
-│   ├── constants/         # Color palette and constants
-│   ├── App.jsx           # Main app component
-│   └── index.css         # Global styles
-├── public/               # Static assets
+│   │   ├── hero/          # Hero section with 3D shape and animations
+│   │   │   ├── Hero.jsx
+│   │   │   ├── Shape.jsx  # Three.js animated shape
+│   │   │   └── speech/    # Typing animation bubble
+│   │   ├── services/      # Services section with 3D models
+│   │   │   ├── computer/
+│   │   │   ├── hollowKnight/
+│   │   │   └── animatedWorld/
+│   │   ├── portfolio/     # Horizontal scrolling portfolio
+│   │   │   ├── Portfolio.jsx
+│   │   │   └── portfolio.css
+│   │   └── contact/       # Contact form with EmailJS
+│   │       ├── Contact.jsx
+│   │       └── ContactSvg.jsx
+│   ├── constants.css     # Color palette variables
+│   ├── App.jsx          # Main app component with lazy loading
+│   └── index.css        # Global styles with scroll-snap
+├── public/              # Static assets (images, 3D models)
+│   ├── *.png           # Project images and icons
+│   └── *.glb           # 3D model files
+├── .env                # Environment variables (not committed)
 └── package.json
 ```
+
+## 🚀 Deployment
+
+### Netlify (Recommended)
+1. Push your code to GitHub
+2. Connect your repo to Netlify
+3. Add environment variables in Netlify dashboard:
+   - `VITE_SERVICE_ID`
+   - `VITE_TEMPLATE_ID`
+   - `VITE_PUBLIC_KEY`
+4. Deploy automatically on push
+
+### GitHub Pages
+```bash
+npm run deploy
+```
+Note: Update `vite.config.js` base path for GitHub Pages deployment.
+
+## 🎨 Key Features Explained
+
+### Horizontal Portfolio Scroll
+The portfolio section uses Framer Motion's `useTransform` to create a horizontal scrolling effect as you scroll vertically. Projects slide from right to left with custom gradients for each.
+
+### 3D Models
+Three.js models are loaded using `@react-three/fiber` and `@react-three/drei`:
+- Interactive computer model with orbit controls
+- Hollow Knight character model
+- Animated world scene
+
+### Performance Optimization
+- React lazy loading with `Suspense`
+- LazyLoad for off-screen components
+- Optimized image loading
+- Code splitting with Vite
+
+### Contact Form
+EmailJS integration allows visitors to send messages directly without a backend server.
 
 ## 👤 Author
 
 **Kenneth Hoang**
 - GitHub: [@Khoang0909](https://github.com/Khoang0909)
+- LinkedIn: [kenneth-hoang05](https://www.linkedin.com/in/kenneth-hoang05/)
+- Instagram: [@kennxth_o](https://www.instagram.com/kennxth_o)
 
 ## 📝 License
 
 This project is open source and available under the [MIT License](LICENSE).
 
+## 🙏 Acknowledgments
+
+- 3D models and design inspiration from various sources
+- Orange theme inspired by modern UI trends
+- Built with passion and lots of coffee ☕
+
 ---
 
-Built with ❤️ using React and Vite
+Built with ❤️ using React, Three.js, and Vite
