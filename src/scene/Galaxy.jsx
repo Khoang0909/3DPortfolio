@@ -168,7 +168,7 @@ const Galaxy = ({ frame, small }) => {
         <shaderMaterial uniforms={uniforms} vertexShader={skyVertex} fragmentShader={skyFragment} side={BackSide} depthWrite={false} />
       </mesh>
       <Stars data={stars} uniforms={uniforms} />
-      <group position={small ? [-7, 24, -74] : [-40, 23, -74]} rotation={[0.82, 0, -0.38]} scale={small ? 14 : 25}>
+      <group position={small ? [7, 17, -74] : [-40, 23, -74]} rotation={[0.82, 0, -0.38]} scale={small ? 10 : 25}>
         <group ref={disc}>
           <Stars data={spiral} uniforms={faint} />
         </group>
