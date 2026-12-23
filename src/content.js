@@ -70,6 +70,7 @@ export const featured = [
     ],
     image: "/shots/cleatbook.webp",
     screen: "design mockup",
+    note: "Simulated market. Prices are made up.",
     alt: "Cleatbook design: a game split between the Eagles at 62 and the Cowboys at 38, with an order form",
     size: [1200, 759],
   },

@@ -108,13 +108,6 @@ export function buildParticles(count) {
 
   const wheel = nodes.flatMap((n) => Array(Math.round(nodeWeight[n.kind] * 5)).fill(n));
 
-  // Order book: how many contracts wait at each price, moving out from the middle
-  const depth = [0.7, 1.1, 0.95, 1.6, 1.9, 2.4, 2.2, 3.1];
-  const barArea = depth.reduce((a, b) => a + b + 0.6, 0);
-
-  // Lanes: how many applications sit in each status
-  const cards = [6, 4, 2, 3].flatMap((n, col) => Array.from({ length: n }, (_, at) => [col, at]));
-
   for (let i = 0; i < count; i++) {
     onSphere(rand, d).multiplyScalar(7 + rand() * 16);
     put(out.position, i, d.x, d.y, d.z);
@@ -149,18 +142,15 @@ export function buildParticles(count) {
     put(out.aVoice, i, (rand() * 2 - 1) * 9, ridge, 4 - ridge * 20);
 
     // Market: an order book you stand inside. Bids wall the left, asks the
-    // right, and each row further back is a moment earlier.
-    const row = Math.floor(rand() * 9);
-    let pick = rand() * barArea;
-    let k = 0;
-    while (pick > depth[k] + 0.6) pick -= depth[k++] + 0.6;
-    const sideX = rand() < 0.5 ? -1 : 1;
-    const h = depth[k] * (0.72 + 0.4 * Math.abs(Math.sin(k * 2.3 + row * 1.1 + sideX)));
-    boxEdge(rand, p, 0.24, h, 0.4);
-    put(out.aMarket, i, sideX * (1.0 + k * 0.68) + p.x, p.y - 1.4, 3 - row * 1.9 + p.z);
+    // right, and each row further back is a moment earlier. The shader sets
+    // the heights, since they keep changing: y here is a fraction of a bar.
+    let bar = 0;
+    let pick = rand() * 28;
+    while (pick > 1.7 + bar * 0.5) pick -= 1.7 + bar++ * 0.5;
+    boxEdge(rand, p, 0.24, 1, 0.4);
+    put(out.aMarket, i, (rand() < 0.5 ? -1 : 1) * (1.0 + bar * 0.68 + p.x), p.y, Math.floor(rand() * 9) + (0.4 - p.z) / 1.9);
 
-    // Lanes: cards standing in four columns, one behind another
-    const [col, at] = cards[Math.floor(rand() * cards.length)];
+    // Lanes: application cards. The shader walks each one through its statuses.
     let x = rand() * 2 - 1;
     let y = rand() * 2 - 1;
     const kind = rand();
@@ -171,12 +161,7 @@ export function buildParticles(count) {
       y = [0.45, 0, -0.4][Math.floor(rand() * 3)];
       x = -0.78 + rand() * (y > 0.4 ? 1.35 : y === 0 ? 0.95 : 0.6);
     }
-    put(
-      out.aLanes, i,
-      (col - 1.5) * 2.5 + x * 0.98 + at * 0.1,
-      (at % 2) * 0.35 + y * 0.56 - 0.2,
-      3.2 - at * 2.5 - col * 0.7 + (rand() - 0.5) * 0.05,
-    );
+    put(out.aLanes, i, x * 0.98, y * 0.56, Math.floor(rand() * 26));
 
     // The portrait arrives with the photo. Until then its points wait in a cloud.
     onSphere(rand, d).multiplyScalar(2.6);

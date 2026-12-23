@@ -1,7 +1,9 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { AdditiveBlending, CanvasTexture, Euler, MathUtils, Vector3 } from "three";
+import { AdditiveBlending, Euler, MathUtils, Vector3 } from "three";
 import { nodeById, nodes } from "../content";
+import { makeDot } from "./dot";
+import Galaxy from "./Galaxy";
 import Links from "./Links";
 import Particles, { FACE, SPINE } from "./Particles";
 import { readStage, sections, store } from "./store";
@@ -140,17 +142,7 @@ const Dust = ({ frame }) => {
     for (let i = 0; i < out.length; i++) out[i] = (Math.random() - 0.5) * (i % 3 === 1 ? 70 : 80);
     return out;
   }, []);
-  const dot = useMemo(() => {
-    const c = document.createElement("canvas");
-    c.width = c.height = 32;
-    const ctx = c.getContext("2d");
-    const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-    g.addColorStop(0.3, "#fff");
-    g.addColorStop(1, "#000");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 32, 32);
-    return new CanvasTexture(c);
-  }, []);
+  const dot = useMemo(makeDot, []);
   useFrame(() => {
     ref.current.rotation.y = frame.current.time * 0.006;
     ref.current.material.opacity = 0.55 * frame.current.dim;
@@ -181,12 +173,13 @@ const Scene = ({ selected, still }) => {
       aria-hidden="true"
       dpr={[1, 1.75]}
       flat
-      camera={{ fov: FOV, near: 0.1, far: 120, position: [0, 0, 10] }}
+      camera={{ fov: FOV, near: 0.1, far: 260, position: [0, 0, 10] }}
       gl={{ antialias: false, powerPreference: "high-performance" }}
       style={{ position: "fixed", pointerEvents: "none" }}
     >
       <Director frame={frame} still={still} />
       <Particles count={count} frame={frame} still={still} />
+      <Galaxy frame={frame} small={count < 20000} />
       <Dust frame={frame} />
       <Links frame={frame} selected={selected} />
       <Render />

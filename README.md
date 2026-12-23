@@ -48,6 +48,7 @@ VITE_PUBLIC_KEY=...
 - `public/portrait.webp` holds a photo beside its depth map. `fillFace` in `formations.js` turns the pair into the 3D portrait.
 - `src/sections/Deck.jsx` redraws each project's screen as layers that pull apart as you scroll.
 - `src/scene/store.js` turns the scroll position into a section number. `Scene.jsx` moves the camera to match.
+- `src/scene/Galaxy.jsx` paints the sky once at load, then adds twinkling stars and a turning spiral galaxy.
 
 Phones draw fewer points. Visitors who ask their device for less motion get still shapes, and the page stays readable without WebGL.
 
