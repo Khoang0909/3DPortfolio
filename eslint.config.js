@@ -37,4 +37,9 @@ export default [
       ],
     },
   },
+  {
+    // react-three-fiber elements take three.js properties, not DOM ones
+    files: ["src/scene/**/*.jsx"],
+    rules: { "react/no-unknown-property": "off" },
+  },
 ];
