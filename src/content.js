@@ -7,6 +7,16 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/kenneth-hoang05/",
 };
 
+export const about = {
+  title: "The person behind it",
+  lead: "I'm Kenneth, a computer science student at the University of Georgia. I graduate in May 2027.",
+  points: [
+    "I built the interfaces for Georgia's largest hackathon, used by more than 500 people.",
+    "I run a student group where finance meets technology. We've held 15 workshops for over 300 students.",
+    "I spent fall 2026 at Gulfstream Aerospace, where I designed the project cycle the team now uses.",
+  ],
+};
+
 export const featured = [
   {
     id: "study-buddy",
@@ -20,6 +30,13 @@ export const featured = [
       "Voice mode uses Deepgram to turn speech into text and read the answers back.",
     ],
     built: "TypeScript, React, Cloudflare Workers, Durable Objects, Workers AI, Deepgram",
+    flowTitle: "What happens when you ask out loud",
+    flow: [
+      { name: "Listen", text: "Deepgram's Nova-3 model turns your recording into text." },
+      { name: "Remember", text: "A Durable Object adds it to the session's history in SQLite." },
+      { name: "Think", text: "Llama 3.3 70B reads that history and writes the answer." },
+      { name: "Speak", text: "Deepgram's Aura-2 voice reads the answer back to you." },
+    ],
     links: [
       { label: "Open the app", href: "https://ai-study-buddy.pages.dev" },
       { label: "Code on GitHub", href: "https://github.com/Khoang0909/AI-Study-Buddy" },
@@ -40,11 +57,19 @@ export const featured = [
       "The engine is being written now: price-time priority matching first, then latency benchmarks.",
     ],
     built: "C++20, CMake, GoogleTest, GitHub Actions, JavaScript",
+    flowTitle: "How a bet is designed to work",
+    flow: [
+      { name: "Price", text: "You buy Yes at 62, which means you think the chance is at least 62%." },
+      { name: "Queue", text: "Your order joins the book behind earlier orders at the same price." },
+      { name: "Match", text: "It trades when someone takes the other side. Best price first, then oldest." },
+      { name: "Pay out", text: "The winning side gets 100 points a contract. The losing side gets nothing." },
+    ],
     links: [
       { label: "Try the mockup", href: "https://khoang0909.github.io/cleatbook/" },
       { label: "Code on GitHub", href: "https://github.com/Khoang0909/cleatbook" },
     ],
     image: "/shots/cleatbook.webp",
+    screen: "design mockup",
     alt: "Cleatbook design: a game split between the Eagles at 62 and the Cowboys at 38, with an order form",
     size: [1200, 759],
   },
@@ -60,6 +85,13 @@ export const featured = [
       "The app runs on sample data today. An Express API on PostgreSQL is being built to replace it, with tests in CI.",
     ],
     built: "TypeScript, Next.js, React, Express, PostgreSQL, Vitest",
+    flowTitle: "Following one application",
+    flow: [
+      { name: "Search", text: "Filter jobs by title, type and location." },
+      { name: "Apply", text: "Add a job to your list with one button." },
+      { name: "Track", text: "Move it to Interview, Offer or Rejected as you hear back." },
+      { name: "Note", text: "Keep your own notes beside each application." },
+    ],
     links: [{ label: "Code on GitHub", href: "https://github.com/Khoang0909/job-tracker" }],
     image: "/shots/job-tracker.webp",
     alt: "UGA Job Tracker's job search page, listing a software engineering internship",
@@ -87,6 +119,7 @@ export const smaller = [
     summary:
       "Built at the UGAHacks X hackathon. It transcribes a lecture as it happens and turns it into summarized class notes, with facial recognition and storage through Pinata. The code is private.",
     built: "JavaScript, React, speech-to-text, Pinata",
+    alt: "Drawing of a sound wave turning into written notes",
     links: [],
   },
 ];

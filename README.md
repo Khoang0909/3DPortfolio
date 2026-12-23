@@ -44,7 +44,9 @@ VITE_PUBLIC_KEY=...
 ## How the 3D works
 
 - `src/scene/formations.js` works out where every point sits in each shape. The brain comes from noise functions, so there is no model file to download.
-- `src/scene/Particles.jsx` blends between shapes on the graphics card.
+- `src/scene/Particles.jsx` blends between shapes on the graphics card. It also blurs points that are off the camera's focus, which gives the scene its depth.
+- `public/portrait.webp` holds a photo beside its depth map. `fillFace` in `formations.js` turns the pair into the 3D portrait.
+- `src/sections/Deck.jsx` redraws each project's screen as layers that pull apart as you scroll.
 - `src/scene/store.js` turns the scroll position into a section number. `Scene.jsx` moves the camera to match.
 
 Phones draw fewer points. Visitors who ask their device for less motion get still shapes, and the page stays readable without WebGL.

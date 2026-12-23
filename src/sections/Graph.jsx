@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { featured, neighbors, nodeById, nodes, roles, smaller } from "../content";
 import { store } from "../scene/store";
-import { Links, Shot } from "./Project";
+import Deck from "./Deck";
+import { Links } from "./Project";
 
 export const Labels = ({ selected, onSelect }) => {
   const near = selected ? new Set([selected, ...neighbors(selected)]) : null;
@@ -97,14 +98,14 @@ const Graph = ({ selected, onSelect }) => {
       <div className="smaller">
         <h2>Earlier projects</h2>
         {smaller.map((p) => (
-          <article key={p.id} id={p.id} className={p.image ? "" : "no-shot"}>
+          <article key={p.id} id={p.id} style={{ "--c": nodeById[p.id].color }}>
             <div>
               <h3>{p.name}</h3>
               <p>{p.summary}</p>
               <p className="built">{p.built}</p>
               <Links links={p.links} />
             </div>
-            {p.image && <Shot project={p} />}
+            <Deck project={p} />
           </article>
         ))}
       </div>

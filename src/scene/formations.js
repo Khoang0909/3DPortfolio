@@ -63,6 +63,20 @@ function brainPoint(rand, noise, d, out) {
   }
 }
 
+const RIDGES = 46;
+
+// A point on a box standing on the floor, mostly along its edges
+function boxEdge(rand, out, w, h, l) {
+  const v = [rand() < 0.5 ? -1 : 1, rand() < 0.5 ? 0 : 1, rand() < 0.5 ? -1 : 1];
+  const total = 2 * w + h + 2 * l;
+  const r = rand() * total;
+  if (rand() < 0.16) return out.set((rand() * 2 - 1) * w, h, (rand() * 2 - 1) * l);
+  if (r < h) v[1] = rand();
+  else if (r < h + 2 * w) v[0] = rand() * 2 - 1;
+  else v[2] = rand() * 2 - 1;
+  return out.set(v[0] * w, v[1] * h, v[2] * l);
+}
+
 const nodeSize = { project: 0.62, role: 0.36, skill: 0.24 };
 const nodeWeight = { project: 9, role: 3, skill: 1.6 };
 
@@ -77,9 +91,11 @@ export function buildParticles(count) {
     position: make(),
     aBrain: make(),
     aGraph: make(),
-    aWave: make(),
-    aBars: make(),
-    aBoard: make(),
+    aVoice: make(),
+    aMarket: make(),
+    aLanes: make(),
+    aFace: make(),
+    aFaceColor: make(),
     aSpine: make(),
     aNodeColor: make(),
     aRand: make(),
@@ -92,13 +108,12 @@ export function buildParticles(count) {
 
   const wheel = nodes.flatMap((n) => Array(Math.round(nodeWeight[n.kind] * 5)).fill(n));
 
-  // Order book: bids rise to the left of the spread, asks to the right
-  const depth = [0.5, 0.75, 0.62, 1.05, 1.3, 1.2, 1.7, 2.0, 1.85, 2.4];
-  const barArea = depth.reduce((a, b) => a + b, 0);
+  // Order book: how many contracts wait at each price, moving out from the middle
+  const depth = [0.7, 1.1, 0.95, 1.6, 1.9, 2.4, 2.2, 3.1];
+  const barArea = depth.reduce((a, b) => a + b + 0.6, 0);
 
-  // Board: cards per column
-  const board = [4, 3, 2, 1];
-  const cards = board.flatMap((n, col) => Array.from({ length: n }, (_, row) => [col, row]));
+  // Lanes: how many applications sit in each status
+  const cards = [6, 4, 2, 3].flatMap((n, col) => Array.from({ length: n }, (_, at) => [col, at]));
 
   for (let i = 0; i < count; i++) {
     onSphere(rand, d).multiplyScalar(7 + rand() * 16);
@@ -129,44 +144,43 @@ export function buildParticles(count) {
     }
     put(out.aNodeColor, i, c.r, c.g, c.b);
 
-    // Voice: strands across z; height is computed in the shader
-    const strand = Math.floor(rand() * 26) / 25;
-    put(out.aWave, i, (rand() * 2 - 1) * 2.7, strand, (strand - 0.5) * 2.6);
+    // Voice: ridgelines running away from you. The shader works out the height.
+    const ridge = Math.floor(rand() * RIDGES) / (RIDGES - 1);
+    put(out.aVoice, i, (rand() * 2 - 1) * 9, ridge, 4 - ridge * 20);
 
+    // Market: an order book you stand inside. Bids wall the left, asks the
+    // right, and each row further back is a moment earlier.
+    const row = Math.floor(rand() * 9);
     let pick = rand() * barArea;
     let k = 0;
-    while (pick > depth[k]) pick -= depth[k++];
+    while (pick > depth[k] + 0.6) pick -= depth[k++] + 0.6;
     const sideX = rand() < 0.5 ? -1 : 1;
-    const h = depth[k] * (sideX < 0 ? 1 : 0.86 + 0.28 * ((k * 7) % 3) / 2);
-    const w = 0.105;
-    const face = rand();
-    let bx = (rand() * 2 - 1) * w;
-    let bz = (rand() * 2 - 1) * 0.3;
-    let by = rand() * h;
-    if (face < 0.4) bz = rand() < 0.5 ? -0.3 : 0.3;
-    else if (face < 0.75) bx = rand() < 0.5 ? -w : w;
-    else by = h;
-    put(out.aBars, i, sideX * (0.24 + k * 0.265) + bx, by - 1.25, bz);
+    const h = depth[k] * (0.72 + 0.4 * Math.abs(Math.sin(k * 2.3 + row * 1.1 + sideX)));
+    boxEdge(rand, p, 0.24, h, 0.4);
+    put(out.aMarket, i, sideX * (1.0 + k * 0.68) + p.x, p.y - 1.4, 3 - row * 1.9 + p.z);
 
-    const [col, row] = cards[Math.floor(rand() * cards.length)];
-    const cw = 0.52;
-    const ch = 0.3;
+    // Lanes: cards standing in four columns, one behind another
+    const [col, at] = cards[Math.floor(rand() * cards.length)];
     let x = rand() * 2 - 1;
     let y = rand() * 2 - 1;
     const kind = rand();
-    if (kind < 0.5) {
-      if (rand() < cw / (cw + ch)) y = Math.sign(y);
+    if (kind < 0.55) {
+      if (rand() < 0.64) y = Math.sign(y);
       else x = Math.sign(x);
-    } else if (kind < 0.75) {
-      y = rand() < 0.5 ? 0.35 : -0.2;
-      x = -0.75 + rand() * (y > 0 ? 1.3 : 0.8);
+    } else if (kind < 0.85) {
+      y = [0.45, 0, -0.4][Math.floor(rand() * 3)];
+      x = -0.78 + rand() * (y > 0.4 ? 1.35 : y === 0 ? 0.95 : 0.6);
     }
     put(
-      out.aBoard, i,
-      (col - 1.5) * 1.3 + x * cw,
-      1.35 - row * 0.86 + y * ch,
-      (rand() - 0.5) * 0.06 + col * 0.12,
+      out.aLanes, i,
+      (col - 1.5) * 2.5 + x * 0.98 + at * 0.1,
+      (at % 2) * 0.35 + y * 0.56 - 0.2,
+      3.2 - at * 2.5 - col * 0.7 + (rand() - 0.5) * 0.05,
     );
+
+    // The portrait arrives with the photo. Until then its points wait in a cloud.
+    onSphere(rand, d).multiplyScalar(2.6);
+    put(out.aFace, i, d.x, d.y, d.z);
 
     // Brainstem and spine for the timeline
     const t = rand();
@@ -179,4 +193,54 @@ export function buildParticles(count) {
     put(out.aRand, i, rand(), rand(), rand());
   }
   return out;
+}
+
+// The portrait: public/portrait.webp holds the photo on the left and its depth
+// on the right. Points sit on an even grid, like a printed photo, so the
+// picture reads clearly, and the depth pushes them forward. The face gets a
+// finer grid than the shirt.
+export function fillFace(data, image) {
+  const size = image.height;
+  const canvas = document.createElement("canvas");
+  canvas.width = size * 2;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  ctx.drawImage(image, 0, 0);
+  const px = ctx.getImageData(0, 0, size * 2, size).data;
+  const rand = mulberry(41);
+  const count = data.aFace.length / 3;
+  const cells = (step) => {
+    const out = [];
+    for (let v = step / 2; v < 0.82; ) {
+      const fine = v < 0.43;
+      const pitch = fine ? step : step * 1.75;
+      for (let u = pitch / 2; u < 1; u += pitch) {
+        const at = (Math.floor(v * size) * size * 2 + Math.floor(u * size)) * 4;
+        if (px[at + size * 4] > 14) out.push([u, v, at]);
+      }
+      v += pitch;
+    }
+    return out;
+  };
+  // Shrink the grid until it uses nearly every point
+  let step = 0.012;
+  let grid = cells(step);
+  for (let next = grid; next.length <= count; next = cells(step)) {
+    grid = next;
+    step *= 0.985;
+  }
+  for (let i = grid.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [grid[i], grid[j]] = [grid[j], grid[i]];
+  }
+  for (let i = 0; i < count; i++) {
+    const cell = grid[i];
+    if (!cell) {
+      data.aFaceColor.set([0, 0, 0], i * 3);
+      continue;
+    }
+    const [u, v, at] = cell;
+    data.aFace.set([(u - 0.54) * 6.6, (0.4 - v) * 6.6, (px[at + size * 4] / 255 - 0.45) * 1.8], i * 3);
+    data.aFaceColor.set([px[at] / 255, px[at + 1] / 255, px[at + 2] / 255], i * 3);
+  }
 }
