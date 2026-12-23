@@ -2,25 +2,33 @@
 
 **See it live: [kennethhoangportfolio.netlify.app](https://kennethhoangportfolio.netlify.app)**
 
-[![Scrolling through the site: a glowing brain opens into a graph of projects, then flies into three of them](docs/tour.webp)](https://kennethhoangportfolio.netlify.app)
+[![Scrolling through the site: a glowing brain in front of a galaxy opens into a graph of projects, then flies into three of them](docs/tour.webp)](https://kennethhoangportfolio.netlify.app)
 
-A single scroll through one 3D scene. A brain made of 40,000 glowing points opens into a graph of my projects, flies into three of them, and folds back up at the contact form.
+A single scroll through one 3D scene, set in a slowly turning galaxy. A brain made of 40,000 glowing points opens into a graph of my projects. You fly through it into three of them, meet a 3D portrait of me, and end at the contact form.
 
 ## Projects on the site
 
-Each featured project has its own shape, made from the same points as the brain.
+Each featured project is a place you fly into, built from the same points as the brain. In front of it, the project's screen is redrawn in moving layers, with a button that shows the original.
 
 | AI Study Buddy | Cleatbook | UGA Job Tracker |
 | --- | --- | --- |
-| ![AI Study Buddy beside a glowing sound wave](docs/ai-study-buddy.webp) | ![Cleatbook beside a glowing order book](docs/cleatbook.webp) | ![UGA Job Tracker beside a glowing board of cards](docs/uga-job-tracker.webp) |
+| ![AI Study Buddy's voice screen above a landscape made of sound](docs/ai-study-buddy.webp) | ![Cleatbook's trading screen inside a 3D order book](docs/cleatbook.webp) | ![UGA Job Tracker's search screen among glowing application cards](docs/uga-job-tracker.webp) |
 | A study assistant you can type or talk to. | A play-money sports prediction market, with a matching engine being written in C++20. | Job and internship search for UGA students. |
 | [Open the app](https://ai-study-buddy.pages.dev) or [see the code](https://github.com/Khoang0909/AI-Study-Buddy) | [Try the mockup](https://khoang0909.github.io/cleatbook/) or [see the code](https://github.com/Khoang0909/cleatbook) | [See the code](https://github.com/Khoang0909/job-tracker) |
+
+Cleatbook's market is simulated. Its prices are made up.
 
 ## The project graph
 
 Drag to turn it, or choose a name to see which projects, roles and skills it connects to.
 
 ![The project graph, linking projects and roles to the skills they use](docs/graph.webp)
+
+## The portrait
+
+My photo, rebuilt as glowing points with real depth, so it turns as you move the mouse.
+
+![A portrait of Kenneth made of glowing points, in front of a spiral galaxy](docs/portrait.webp)
 
 ## Change what the site says
 

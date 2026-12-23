@@ -125,6 +125,7 @@ const Stars = ({ data, uniforms }) => (
 
 const Galaxy = ({ frame, small }) => {
   const gl = useThree((s) => s.gl);
+  const tall = useThree((s) => s.size.width <= s.size.height);
   const group = useRef();
   const disc = useRef();
   const stars = useMemo(() => makeStars(small ? 2600 : 6500), [small]);
@@ -168,7 +169,7 @@ const Galaxy = ({ frame, small }) => {
         <shaderMaterial uniforms={uniforms} vertexShader={skyVertex} fragmentShader={skyFragment} side={BackSide} depthWrite={false} />
       </mesh>
       <Stars data={stars} uniforms={uniforms} />
-      <group position={small ? [7, 17, -74] : [-40, 23, -74]} rotation={[0.82, 0, -0.38]} scale={small ? 10 : 25}>
+      <group position={tall ? [7, 17, -74] : [-40, 23, -74]} rotation={[0.82, 0, -0.38]} scale={tall ? 10 : 25}>
         <group ref={disc}>
           <Stars data={spiral} uniforms={faint} />
         </group>
