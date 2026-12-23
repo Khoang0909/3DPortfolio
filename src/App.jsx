@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useState } from "react";
-import { featured, profile, roles } from "./content";
+import { about, featured, profile, roles } from "./content";
 import { store } from "./scene/store";
 import Contact from "./sections/Contact";
 import Graph, { Labels } from "./sections/Graph";
@@ -68,6 +68,7 @@ const App = () => {
         <nav aria-label="Main">
           <a href="#work">Projects</a>
           <a href="#graph">Graph</a>
+          <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -101,12 +102,20 @@ const App = () => {
 
         <Graph selected={selected} onSelect={setSelected} />
 
+        <section id="about" aria-labelledby="about-title">
+          <div className="column">
+            <h2 id="about-title">{about.title}</h2>
+            <p className="lead">{about.lead}</p>
+            <ul className="facts">
+              {about.points.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          </div>
+          {!webgl && <img src="/kenneth.webp" alt="Kenneth Hoang" width="640" height="640" loading="lazy" />}
+        </section>
+
         <section id="experience" aria-labelledby="experience-title">
           <div className="timeline">
-            <div className="who">
-              <h2 id="experience-title">Experience</h2>
-              <img src="/kenneth.webp" alt="Kenneth Hoang" width="640" height="640" loading="lazy" />
-            </div>
+            <h2 id="experience-title">Experience</h2>
             <ol>
               {roles.map((r) => (
                 <li key={r.id}>

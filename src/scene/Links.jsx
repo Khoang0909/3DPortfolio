@@ -2,14 +2,16 @@ import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AdditiveBlending, Color } from "three";
 import { edges, nodeById } from "../content";
+import { makeDot } from "./dot";
 
-const PULSES = 3;
+const PULSES = 4;
 
 // The lines between nodes, plus lights that travel along them.
 const Links = ({ frame, selected }) => {
   const group = useRef();
   const lines = useRef();
   const dots = useRef();
+  const dot = useMemo(makeDot, []);
 
   const { ends, tint, pulsePos, pulseTint } = useMemo(() => {
     const ends = new Float32Array(edges.length * 6);
@@ -47,7 +49,7 @@ const Links = ({ frame, selected }) => {
     dots.current.material.opacity = f.links;
     for (let i = 0; i < edges.length; i++) {
       for (let k = 0; k < PULSES; k++) {
-        const t = (f.time * 0.12 + i * 0.37 + k / PULSES) % 1;
+        const t = (f.time * 0.17 + i * 0.37 + k / PULSES) % 1;
         const o = (i * PULSES + k) * 3;
         for (let j = 0; j < 3; j++) pulsePos[o + j] = ends[i * 6 + j] * (1 - t) + ends[i * 6 + 3 + j] * t;
       }
@@ -69,7 +71,7 @@ const Links = ({ frame, selected }) => {
           <bufferAttribute attach="attributes-position" args={[pulsePos, 3]} />
           <bufferAttribute attach="attributes-color" args={[pulseTint, 3]} />
         </bufferGeometry>
-        <pointsMaterial vertexColors transparent size={0.09} depthWrite={false} blending={AdditiveBlending} />
+        <pointsMaterial map={dot} vertexColors transparent size={0.17} depthWrite={false} blending={AdditiveBlending} />
       </points>
     </group>
   );
